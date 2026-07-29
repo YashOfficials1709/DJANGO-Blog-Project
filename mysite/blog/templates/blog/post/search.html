@@ -1,0 +1,63 @@
+{% extends "blog/base.html" %}
+
+{% block title %}
+Search
+{% endblock %}
+
+{% block content %}
+
+<h1>Search Blog Posts</h1>
+
+<form method="get">
+
+    {{ form.as_p }}
+
+    <input type="submit" value="Search">
+
+</form>
+
+{% if query %}
+
+<h2>
+Search Results for "{{ query }}"
+</h2>
+
+<p>
+
+{{ results.count }} result{{ results.count|pluralize }} found
+
+</p>
+
+{% for post in results %}
+
+<h3>
+
+<a href="{{ post.get_absolute_url }}">
+
+{{ post.title }}
+
+</a>
+
+</h3>
+
+<p>
+
+{{ post.body|truncatewords:30 }}
+
+</p>
+
+<hr>
+
+{% empty %}
+
+<p>
+
+No matching posts found.
+
+</p>
+
+{% endfor %}
+
+{% endif %}
+
+{% endblock %}

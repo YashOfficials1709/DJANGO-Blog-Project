@@ -1,0 +1,17 @@
+{% extends "blog/base.html" %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block content %}
+
+<h1>Create an Account</h1>
+
+<form method="post">
+    {{ user_form.as_p }}
+    {% csrf_token %}
+    <button type="submit">Register</button>
+</form>
+
+{% endblock %}
